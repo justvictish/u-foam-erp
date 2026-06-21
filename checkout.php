@@ -18,6 +18,14 @@ $stmt = $pdo->prepare("SELECT * FROM customers WHERE id = ?");
 $stmt->execute([$customerId]);
 $customer = $stmt->fetch();
 
+if (!$customer) {
+    // Session points to an account that no longer exists — force a clean re-login
+    // rather than letting null values cascade into the order insert below.
+    $_SESSION = [];
+    session_destroy();
+    redirect('/auth/login.php');
+}
+
 $states = $pdo->query("SELECT state, delivery_fee FROM delivery_locations WHERE is_active = 1 ORDER BY state")->fetchAll();
 
 $errors  = [];

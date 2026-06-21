@@ -37,7 +37,8 @@ include __DIR__ . '/includes/header.php';
             </div>
             <input type="number" class="form-control cart-qty-input" style="width:80px;"
                    value="<?= $item['quantity'] ?>" min="1" max="<?= $item['stock_quantity'] ?>"
-                   data-cart-id="<?= $item['cart_id'] ?>" data-unit-price="<?= $item['price'] ?>">
+                   data-cart-id="<?= $item['cart_id'] ?>" data-unit-price="<?= $item['price'] ?>"
+                   data-last-good-qty="<?= $item['quantity'] ?>">
             <div class="text-end" style="width:120px;">
               <strong id="line-total-<?= $item['cart_id'] ?>"><?= formatNaira($item['price'] * $item['quantity']) ?></strong>
             </div>

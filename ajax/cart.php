@@ -30,8 +30,19 @@ try {
                 echo json_encode(['success' => false, 'error' => 'Product not found.']);
                 exit;
             }
-            if ($product['stock_quantity'] < $quantity) {
-                echo json_encode(['success' => false, 'error' => 'Not enough stock available.']);
+
+            // Account for quantity already sitting in this customer's cart —
+            // otherwise repeated "Add to Cart" clicks can push the total past actual stock.
+            $existingStmt = $pdo->prepare("SELECT quantity FROM cart WHERE customer_id = ? AND product_id = ?");
+            $existingStmt->execute([$customerId, $productId]);
+            $existingQty = (int) ($existingStmt->fetchColumn() ?: 0);
+
+            if ($existingQty + $quantity > $product['stock_quantity']) {
+                $available = max(0, (int) $product['stock_quantity'] - $existingQty);
+                $message = $available > 0
+                    ? "Only {$available} more available — you already have {$existingQty} in your cart."
+                    : 'You already have the maximum available stock of this item in your cart.';
+                echo json_encode(['success' => false, 'error' => $message]);
                 exit;
             }
 
@@ -42,6 +53,30 @@ try {
             ")->execute([$customerId, $productId, $quantity, $quantity]);
 
             echo json_encode(['success' => true, 'cart_count' => getCartCount($pdo, $customerId)]);
+            break;
+
+        case 'list':
+            $items = getCartItems($pdo, $customerId);
+            $out = array_map(function ($item) {
+                return [
+                    'cart_id'   => (int) $item['cart_id'],
+                    'name'      => $item['name'],
+                    'price'     => (float) $item['price'],
+                    'quantity'  => (int) $item['quantity'],
+                    'image_url' => $item['image_url'],
+                    'slug'      => $item['slug'],
+                    'stock'     => (int) $item['stock_quantity'],
+                    'line_total_formatted' => formatNaira($item['price'] * $item['quantity']),
+                    'price_formatted'      => formatNaira($item['price']),
+                ];
+            }, $items);
+
+            echo json_encode([
+                'success' => true,
+                'items' => $out,
+                'subtotal_formatted' => formatNaira(getCartSubtotal($items)),
+                'cart_count' => getCartCount($pdo, $customerId),
+            ]);
             break;
 
         case 'update':
@@ -59,6 +94,10 @@ try {
 
             if (!$row) {
                 echo json_encode(['success' => false, 'error' => 'Cart item not found.']);
+                exit;
+            }
+            if ((int) $row['stock_quantity'] < 1) {
+                echo json_encode(['success' => false, 'error' => 'This item just sold out. Please remove it from your cart.']);
                 exit;
             }
             if ($quantity > $row['stock_quantity']) {

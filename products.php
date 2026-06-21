@@ -95,12 +95,12 @@ include __DIR__ . '/includes/header.php';
     </div>
   <?php else: ?>
     <div class="row g-4">
-      <?php foreach ($products as $product): ?>
-        <div class="col-lg-4 col-md-6">
+      <?php foreach ($products as $i => $product): ?>
+        <div class="col-lg-4 col-md-6 reveal" style="transition-delay: <?= min($i * 0.06, 0.36) ?>s;">
           <div class="product-card">
             <div style="position: relative; overflow: hidden;">
               <a href="<?= BASE_URL ?>/product-detail.php?slug=<?= urlencode($product['slug']) ?>">
-                <img src="<?= sanitize($product['image_url']) ?>" alt="<?= sanitize($product['name']) ?>">
+                <img src="<?= sanitize($product['image_url']) ?>" alt="<?= sanitize($product['name']) ?>" loading="lazy">
               </a>
               <?php if ($product['is_featured']): ?>
                 <span class="badge badge-success" style="position: absolute; top: 12px; right: 12px; z-index: 10;">
@@ -121,7 +121,7 @@ include __DIR__ . '/includes/header.php';
               </h6>
 
               <p class="text-muted small mb-3" style="min-height: 40px;">
-                <?= sanitize(substr($product['description'], 0, 85)) ?>...
+                <?= sanitize(substr($product['description'] ?? '', 0, 85)) ?>...
               </p>
 
               <div class="mb-3">
@@ -129,15 +129,15 @@ include __DIR__ . '/includes/header.php';
 
                 <?php if ($product['stock_quantity'] <= 0): ?>
                   <p class="stock-status stock-out">
-                    <i class="fas fa-times-circle"></i> Out of stock
+                    <i class="fas fa-circle-xmark"></i> Out of stock
                   </p>
                 <?php elseif ($product['stock_quantity'] <= $product['low_stock_threshold']): ?>
                   <p class="stock-status stock-low">
-                    <i class="fas fa-exclamation-triangle"></i> <?= $product['stock_quantity'] ?> left
+                    <i class="fas fa-triangle-exclamation"></i> <?= $product['stock_quantity'] ?> left
                   </p>
                 <?php else: ?>
                   <p class="stock-status stock-in">
-                    <i class="fas fa-check-circle"></i> In stock
+                    <i class="fas fa-circle-check"></i> In stock
                   </p>
                 <?php endif; ?>
               </div>
@@ -145,7 +145,7 @@ include __DIR__ . '/includes/header.php';
               <button class="btn btn-accent w-100 add-to-cart-btn"
                       data-product-id="<?= $product['id'] ?>"
                       <?= $product['stock_quantity'] <= 0 ? 'disabled' : '' ?>>
-                <i class="fas fa-shopping-cart"></i> Add to Cart
+                <i class="fas fa-cart-shopping"></i> Add to Cart
               </button>
             </div>
           </div>

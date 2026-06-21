@@ -25,7 +25,7 @@ if (isLoggedIn()) {
       </form>
       <ul class="navbar-nav align-items-lg-center">
         <li class="nav-item">
-          <a class="nav-link position-relative" href="<?= BASE_URL ?>/cart.php">
+          <a class="nav-link position-relative" href="<?= BASE_URL ?>/cart.php" id="cartTriggerLink">
             <i class="fa-solid fa-cart-shopping"></i> Cart
             <?php if ($navCartCount > 0): ?>
               <span class="badge rounded-pill bg-danger cart-badge"><?= $navCartCount ?></span>

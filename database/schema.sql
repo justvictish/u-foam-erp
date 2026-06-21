@@ -227,3 +227,67 @@ INSERT INTO settings (setting_key, setting_value) VALUES
 ('company_email', 'info@umeson.com.ng'),
 ('tax_rate', '7.5'),
 ('points_per_naira', '1');
+-- ============================================================
+-- UMESON FOAM — ADMIN PANEL SCHEMA (Phase 2)
+-- Multi-admin hierarchy with role-based permissions
+-- Import this AFTER schema.sql, into the same umeson_foam_db database
+-- ============================================================
+USE umeson_foam_db;
+
+-- ============================================================
+-- ROLES
+-- ============================================================
+CREATE TABLE roles (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE,
+  label VARCHAR(80) NOT NULL,
+  permissions JSON NOT NULL COMMENT 'JSON array of permission keys, or ["all"] for full access',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO roles (name, label, permissions) VALUES
+('super_admin',       'Super Admin',        '["all"]'),
+('admin',             'Admin',              '["dashboard","products","orders","customers","inventory"]'),
+('sales_manager',     'Sales Manager',      '["dashboard","orders","customers"]'),
+('inventory_manager', 'Inventory Manager',  '["dashboard","inventory","products"]'),
+('order_manager',     'Order Manager',      '["dashboard","orders"]'),
+('staff',             'Staff',              '["dashboard","orders"]');
+
+-- ============================================================
+-- ADMINS
+-- ============================================================
+CREATE TABLE admins (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  role_id INT UNSIGNED NOT NULL,
+  first_name VARCHAR(80) NOT NULL,
+  last_name VARCHAR(80) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  is_active TINYINT(1) DEFAULT 1,
+  last_login TIMESTAMP NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE RESTRICT,
+  INDEX idx_admins_email (email)
+);
+
+-- Default Super Admin account.
+-- Email: admin@umeson.com.ng   Password: Admin@123
+-- CHANGE THIS PASSWORD after your first login.
+INSERT INTO admins (role_id, first_name, last_name, email, password_hash) VALUES
+(1, 'Super', 'Admin', 'admin@umeson.com.ng', '$2y$10$LpG8Lh8AL0kdBisvpwtFJ.H8j57O4Osv9VKEg7eIttkZQOQvv4bCC');
+
+-- ============================================================
+-- ADMIN ACTIVITY LOGS
+-- ============================================================
+CREATE TABLE admin_logs (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  admin_id INT UNSIGNED NOT NULL,
+  action VARCHAR(100) NOT NULL,
+  description TEXT,
+  ip_address VARCHAR(45),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE CASCADE,
+  INDEX idx_admin_logs_admin (admin_id),
+  INDEX idx_admin_logs_created (created_at)
+);

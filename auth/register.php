@@ -35,18 +35,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (empty($errors)) {
-            $hash = password_hash($password, PASSWORD_DEFAULT);
-            $stmt = $pdo->prepare("
-                INSERT INTO customers (first_name, last_name, email, password_hash, phone)
-                VALUES (?, ?, ?, ?, ?)
-            ");
-            $stmt->execute([$firstName, $lastName, $email, $hash, $phone]);
+            try {
+                $hash = password_hash($password, PASSWORD_DEFAULT);
+                $stmt = $pdo->prepare("
+                    INSERT INTO customers (first_name, last_name, email, password_hash, phone)
+                    VALUES (?, ?, ?, ?, ?)
+                ");
+                $stmt->execute([$firstName, $lastName, $email, $hash, $phone]);
 
-            $_SESSION['customer_id']   = (int) $pdo->lastInsertId();
-            $_SESSION['customer_name'] = $firstName;
+                session_regenerate_id(true);
+                $_SESSION['customer_id']   = (int) $pdo->lastInsertId();
+                $_SESSION['customer_name'] = $firstName;
 
-            setFlash('success', 'Welcome to Umeson Foam, ' . $firstName . '!');
-            redirect('/index.php');
+                setFlash('success', 'Welcome to Umeson Foam, ' . $firstName . '!');
+                redirect('/index.php');
+            } catch (PDOException $e) {
+                // Most likely cause: the email was registered by someone else
+                // in the split second between our check above and this insert.
+                $errors[] = 'An account with that email already exists.';
+            }
         }
     }
 }

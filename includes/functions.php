@@ -4,8 +4,8 @@
  * Include order: session.php -> db.php -> constants.php -> functions.php
  */
 
-function sanitize(string $value): string {
-    return htmlspecialchars(trim($value), ENT_QUOTES, 'UTF-8');
+function sanitize(?string $value): string {
+    return htmlspecialchars(trim((string) $value), ENT_QUOTES, 'UTF-8');
 }
 
 function redirect(string $path): void {

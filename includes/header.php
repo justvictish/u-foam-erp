@@ -17,6 +17,17 @@ $pageTitle = $pageTitle ?? SITE_NAME;
 </head>
 <body>
 <div class="mesh-bg" aria-hidden="true"></div>
+
+<div id="cartDrawerBackdrop"></div>
+<aside id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-header">
+    <h5><i class="fas fa-cart-shopping"></i> Your Cart</h5>
+    <button class="drawer-close" aria-label="Close cart"><i class="fas fa-xmark"></i></button>
+  </div>
+  <div class="drawer-body"></div>
+  <div class="drawer-footer"></div>
+</aside>
+
 <?php include __DIR__ . '/navbar.php'; ?>
 <?php $flash = getFlash(); if ($flash): ?>
   <div class="container mt-3">

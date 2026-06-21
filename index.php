@@ -52,7 +52,7 @@ include __DIR__ . '/includes/header.php';
 <div class="container my-5">
   <div class="text-center mb-4">
     <span class="eyebrow d-flex justify-content-center">Shop by Category</span>
-    <div class="category-chips justify-content-center">
+    <div class="category-chips justify-content-center reveal">
       <a href="<?= BASE_URL ?>/products.php" class="category-chip active">
         <i class="fas fa-th"></i> All Products
       </a>
@@ -74,12 +74,12 @@ include __DIR__ . '/includes/header.php';
   </div>
 
   <div class="row g-4">
-    <?php foreach ($featured as $product): ?>
-      <div class="col-lg-4 col-md-6 col-sm-6">
+    <?php foreach ($featured as $i => $product): ?>
+      <div class="col-lg-4 col-md-6 col-sm-6 reveal" style="transition-delay: <?= min($i * 0.08, 0.4) ?>s;">
         <div class="product-card">
           <div style="position: relative;">
             <a href="<?= BASE_URL ?>/product-detail.php?slug=<?= urlencode($product['slug']) ?>">
-              <img src="<?= sanitize($product['image_url']) ?>" alt="<?= sanitize($product['name']) ?>">
+              <img src="<?= sanitize($product['image_url']) ?>" alt="<?= sanitize($product['name']) ?>" loading="lazy">
             </a>
             <?php if ($product['is_featured']): ?>
               <span class="badge badge-success" style="position: absolute; top: 12px; right: 12px;">
@@ -97,7 +97,7 @@ include __DIR__ . '/includes/header.php';
               </a>
             </h6>
             <p class="text-muted small mb-2" style="min-height: 40px;">
-              <?= sanitize(substr($product['description'], 0, 80)) ?>...
+              <?= sanitize(substr($product['description'] ?? '', 0, 80)) ?>...
             </p>
 
             <div class="mb-2">
@@ -120,7 +120,7 @@ include __DIR__ . '/includes/header.php';
             <button class="btn btn-accent w-100 add-to-cart-btn"
                     data-product-id="<?= $product['id'] ?>"
                     <?= $product['stock_quantity'] <= 0 ? 'disabled' : '' ?>>
-              <i class="fas fa-shopping-cart"></i> Add to Cart
+              <i class="fas fa-cart-shopping"></i> Add to Cart
             </button>
           </div>
         </div>
@@ -143,19 +143,19 @@ include __DIR__ . '/includes/header.php';
   </div>
   <div class="row g-4">
     <div class="col-md-4">
-      <div class="spec-tile">
+      <div class="spec-tile reveal">
         <span class="spec-value">25D&ndash;50D</span>
         <span class="spec-label">Foam density range across our catalog</span>
       </div>
     </div>
     <div class="col-md-4">
-      <div class="spec-tile">
+      <div class="spec-tile reveal">
         <span class="spec-value">2&ndash;5 days</span>
         <span class="spec-label">Average delivery window, nationwide</span>
       </div>
     </div>
     <div class="col-md-4">
-      <div class="spec-tile">
+      <div class="spec-tile reveal">
         <span class="spec-value">4 tiers</span>
         <span class="spec-label">Bronze to Platinum loyalty rewards</span>
       </div>

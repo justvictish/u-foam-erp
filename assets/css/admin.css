@@ -1,0 +1,246 @@
+/* ============================================================
+   UMESON FOAM ADMIN — sidebar layout, same design tokens as the
+   storefront (glass + mesh) but denser, for working with data.
+   ============================================================ */
+
+.admin-body {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ----- Sidebar ----- */
+.admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--glass-fill-strong);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-right: 1px solid var(--glass-border);
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.admin-sidebar .brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem 1.25rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(91,94,114,0.12);
+}
+
+.admin-sidebar .brand i { color: var(--ember); }
+
+.admin-nav-section {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  padding: 1rem 0.75rem 0.4rem;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--r-sm);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav-link i { width: 18px; text-align: center; color: var(--ink-faint); }
+
+.admin-nav-link:hover { background: rgba(255,86,48,0.08); color: var(--ember); }
+.admin-nav-link:hover i { color: var(--ember); }
+
+.admin-nav-link.active {
+  background: linear-gradient(135deg, var(--ember), var(--ember-light));
+  color: #fff;
+}
+
+.admin-nav-link.active i { color: #fff; }
+
+/* ----- Main area ----- */
+.admin-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-topbar {
+  background: var(--glass-fill);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 1rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.admin-topbar h4 { margin: 0; font-size: 1.15rem; color: var(--navy); }
+
+.admin-content { padding: 1.75rem; }
+
+.sidebar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+@media (max-width: 991px) {
+  .admin-sidebar {
+    position: fixed;
+    left: 0;
+    z-index: 1200;
+    transform: translateX(-100%);
+  }
+  .admin-sidebar.is-open { transform: translateX(0); }
+  .sidebar-toggle { display: inline-block; }
+}
+
+/* ----- Stat widgets ----- */
+.stat-card {
+  background: var(--glass-fill);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-glass);
+  padding: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+}
+
+.stat-card .stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.stat-card .stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.stat-card .stat-label {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.stat-icon.bg-ember { background: rgba(255,86,48,0.14); color: var(--ember); }
+.stat-icon.bg-mint { background: rgba(31,174,131,0.14); color: var(--mint); }
+.stat-icon.bg-amber { background: rgba(232,163,61,0.16); color: #8a5a13; }
+.stat-icon.bg-navy { background: rgba(26,28,43,0.1); color: var(--navy); }
+
+/* ----- Admin glass panel / table wrapper ----- */
+.admin-panel {
+  background: var(--glass-fill);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-glass);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-panel h5 { color: var(--navy); margin-bottom: 1rem; font-size: 1rem; }
+
+.admin-table {
+  width: 100%;
+  font-size: 0.88rem;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  color: var(--ink-faint);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(91,94,114,0.16);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid rgba(91,94,114,0.08);
+  vertical-align: middle;
+}
+
+.admin-table tr:hover td { background: rgba(255,86,48,0.04); }
+
+.admin-table img.thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ----- Forms inside admin ----- */
+.admin-panel .form-control, .admin-panel .form-select {
+  background: rgba(255,255,255,0.7);
+}
+
+/* ----- Badges reuse storefront badge classes already defined ----- */
+
+/* ----- Pills for role ----- */
+.role-pill {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(26,28,43,0.08);
+  color: var(--navy);
+}
+
+/* ----- Small action icon buttons ----- */
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.5);
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.icon-btn:hover { background: var(--ember); color: #fff; border-color: var(--ember); }
+.icon-btn.danger:hover { background: var(--coral); border-color: var(--coral); }
+
+@media (max-width: 768px) {
+  .admin-content { padding: 1rem; }
+  .admin-topbar { padding: 0.85rem 1rem; }
+}

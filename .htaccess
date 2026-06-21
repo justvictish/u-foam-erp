@@ -1,11 +1,5 @@
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /umeson-foam/
-  
-  # Don't rewrite real files/directories
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-</IfModule>
+# This app links to pages by their explicit .php filename throughout —
+# there's no pretty-URL routing, so no rewrite rules are needed here.
 
 # Security headers
 <IfModule mod_headers.c>
